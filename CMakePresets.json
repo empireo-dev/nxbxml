@@ -44,19 +44,34 @@
       "displayName": "Debug (Windows, MSVC)",
       "inherits": "windows",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "NXBXML_BIN_DIR": "${sourceDir}/out/bin-win-debug" }
+    },
+    {
+      "name": "release-win",
+      "displayName": "Windows x64 release package (MSVC)",
+      "inherits": "build-win",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "NXBXML_BIN_DIR": "${sourceDir}/out/release-win/bin",
+        "NXBXML_BUILD_APP": "ON",
+        "NXBXML_BUILD_STATIC": "ON",
+        "NXBXML_BUILD_SHARED": "ON",
+        "NXBXML_BUILD_TESTS": "ON"
+      }
     }
   ],
   "buildPresets": [
     { "name": "build", "configurePreset": "build" },
     { "name": "build-debug", "configurePreset": "build-debug" },
     { "name": "build-win", "configurePreset": "build-win" },
-    { "name": "build-win-debug", "configurePreset": "build-win-debug" }
+    { "name": "build-win-debug", "configurePreset": "build-win-debug" },
+    { "name": "release-win", "configurePreset": "release-win" }
   ],
   "testPresets": [
     { "name": "build", "configurePreset": "build", "output": { "outputOnFailure": true } },
     { "name": "build-debug", "configurePreset": "build-debug", "output": { "outputOnFailure": true } },
     { "name": "build-win", "configurePreset": "build-win", "output": { "outputOnFailure": true } },
-    { "name": "build-win-debug", "configurePreset": "build-win-debug", "output": { "outputOnFailure": true } }
+    { "name": "build-win-debug", "configurePreset": "build-win-debug", "output": { "outputOnFailure": true } },
+    { "name": "release-win", "configurePreset": "release-win", "output": { "outputOnFailure": true }, "execution": { "noTestsAction": "error" } }
   ]
 }
 

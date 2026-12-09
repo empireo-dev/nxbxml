@@ -46,6 +46,7 @@ the static library is `libnxbxml_static.a`.
 | `build-debug` | Debug, Unix | `out/build-debug` | `out/bin-debug` |
 | `build-win` | Release, Windows | `out/build-win` | `out/bin-win` |
 | `build-win-debug` | Debug, Windows | `out/build-win-debug` | `out/bin-win-debug` |
+| `release-win` | Release, Windows, all targets and tests | `out/release-win` | `out/release-win/bin` |
 
 | CMake option | Default | Purpose |
 | --- | --- | --- |
@@ -97,10 +98,15 @@ cmake --install out/build-win --prefix out/install
 ```
 
 This installs public headers, enabled libraries, the CLI if enabled, a CMake
-package, and the dependency license. Consumers use
+package, documentation, the project license, and the dependency license. Consumers use
 `find_package(nxbxml CONFIG REQUIRED)` and link `nxbxml::static` or
 `nxbxml::shared`. Add the install prefix to `CMAKE_PREFIX_PATH`.
 
 On Windows, deploy `nxbxml.dll` with programs that use the shared target.
 Use compatible architectures, compiler runtimes, and build configurations.
 For a boundary between different languages or toolchains use the C ABI.
+
+## Release package
+
+See [release packaging and publication](docs/releases.md) for the Windows x64
+ZIP workflow and local archive validation commands.

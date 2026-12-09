@@ -54,3 +54,8 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/nxbxmlConfig.cmake"
     "${CMAKE_CURRENT_BINARY_DIR}/nxbxmlConfigVersion.cmake"
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/nxbxml)
 install(FILES lib/tinyxml2/LICENSE.txt DESTINATION ${CMAKE_INSTALL_DATADIR}/nxbxml RENAME TinyXML2-LICENSE.txt)
+
+# Keep the installed SDK self-contained, including its usage and license notices.
+install(FILES README.md BUILDING.md USAGE.md LICENSE DESTINATION .)
+install(DIRECTORY docs/ DESTINATION docs FILES_MATCHING PATTERN "*.md")
+install(FILES lib/README.md lib/SHA256SUMS DESTINATION ${CMAKE_INSTALL_LIBDIR})

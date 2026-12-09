@@ -27,6 +27,13 @@ tags, inconsistent headers, trailing data, and malformed trees are rejected.
 The tool handles binary XML serialization, not meshes, texture decoding,
 archive extraction, encryption, or resource-specific interpretation.
 
+## Downloads
+
+[GitHub releases](https://github.com/empireo-dev/nxbxml/releases) provide a
+Windows x64 ZIP with the CLI, static/shared libraries, public headers, CMake
+package, documentation, and licenses. See [release contents and use](docs/releases.md)
+for the package layout and runtime requirements.
+
 ## Build
 
 Requires a C++20 compiler, CMake 3.25+, and Ninja. The XML parser is bundled;
