@@ -1,0 +1,8 @@
+add_executable(nxbxml main.cpp)
+target_link_libraries(nxbxml PRIVATE nxbxml::static)
+if(MSVC)
+    target_compile_options(nxbxml PRIVATE /W4 /permissive- /utf-8)
+elseif(MINGW)
+    target_link_options(nxbxml PRIVATE -municode)
+endif()
+install(TARGETS nxbxml RUNTIME DESTINATION bin)
